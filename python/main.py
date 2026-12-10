@@ -1,10 +1,11 @@
-import cv2
 import base64
 import threading
 import time
 
 from arduino.app_utils import App
+from arduino.app_utils.image import compress_to_jpeg
 from arduino.app_bricks.web_ui import WebUI
+from arduino.app_peripherals.camera import Camera, CameraError
 
 ui = WebUI()
 
@@ -14,25 +15,21 @@ ui = WebUI()
 
 def camera_loop():
     """Continuously read frames from the webcam and stream them to the UI."""
-    cap = cv2.VideoCapture(0)
-    if not cap.isOpened():
-        ui.send_message("webcam_error", {"message": "Webcam nicht gefunden (Index 0)"})
-        return
+    try:
+        camera = Camera(0, resolution=(640, 480), fps=30)
+        camera.start()
+    except CameraError as e:
+        print(f"Webcam-Fehler: {e}")
+        # Repeat: the web server may not be up yet and browsers can connect later
+        while True:
+            ui.send_message("webcam_error", {"message": "Webcam nicht gefunden (Index 0)"})
+            time.sleep(1)
 
-    while True:
-        ret, frame = cap.read()
-        if not ret:
-            time.sleep(0.1)
-            continue
-
-        ret2, buf = cv2.imencode('.jpg', frame, [cv2.IMWRITE_JPEG_QUALITY, 85])
-        if ret2:
-            jpg_b64 = base64.b64encode(buf).decode('utf-8')
-            ui.send_message("frame", {"image": jpg_b64})
-
-        time.sleep(1 / 30)
-
-    cap.release()
+    # stream() throttles to the configured fps and skips failed reads
+    for frame in camera.stream():
+        jpg = compress_to_jpeg(frame, quality=85)
+        if jpg is not None:
+            ui.send_message("frame", {"image": base64.b64encode(jpg).decode('utf-8')})
 
 
 threading.Thread(target=camera_loop, daemon=True).start()

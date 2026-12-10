@@ -12,7 +12,7 @@ Der Python-Backend streamt kontinuierlich Frames der angeschlossenen Webcam (Ind
 webcamcapture/
 ├── app.yaml              # App-Konfiguration (Name, Beschreibung, Bricks)
 ├── python/
-│   └── main.py           # Backend: Webcam-Stream via OpenCV + Socket.IO
+│   └── main.py           # Backend: Webcam-Stream via Camera-Peripheral + Socket.IO
 └── assets/
     ├── index.html         # Benutzeroberfläche
     ├── style.css          # Styles
@@ -39,4 +39,4 @@ Anschließend die angezeigte URL im Browser öffnen (z. B. `http://localhost:500
 ## Hinweise
 
 - Die Ordnerauswahl und das direkte Speichern in einen Ordner erfordern einen **sicheren Kontext** (HTTPS oder `localhost`) sowie einen Chromium-basierten Browser (Chrome, Edge). In anderen Browsern oder per HTTP wird automatisch auf den Download-Ordner zurückgegriffen.
-- Webcam-Index `0` ist fest eingestellt (erste Kamera). Für andere Kameras `cv2.VideoCapture(0)` in `main.py` anpassen.
+- Webcam-Index `0` ist fest eingestellt (erste Kamera). Für andere Kameras `Camera(0, …)` in `main.py` anpassen.
