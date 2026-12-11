@@ -1,4 +1,4 @@
-const socket = io(`http://${window.location.host}`);
+const socket = io();
 
 // DOM references
 const videoFeed     = document.getElementById('videoFeed');

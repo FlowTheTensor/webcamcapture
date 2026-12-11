@@ -23,7 +23,7 @@ webcamcapture/
 
 Per VSCode oder AppLab auf den Ardunio Uno Q schieben und App starten.
 
-Anschließend die angezeigte URL im Browser öffnen (z. B. `http://localhost:5000`).
+Anschließend die angezeigte URL im Browser öffnen (`https://<IP-des-Boards>:7000`). Das Zertifikat ist selbst signiert, daher die Browser-Warnung einmalig über „Erweitert“ → „Weiter“ bestätigen.
 
 ## Features
 

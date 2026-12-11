@@ -7,7 +7,8 @@ from arduino.app_utils.image import compress_to_jpeg
 from arduino.app_bricks.web_ui import WebUI
 from arduino.app_peripherals.camera import Camera, CameraError
 
-ui = WebUI()
+# HTTPS: browsers only allow the folder picker in a secure context
+ui = WebUI(use_tls=True)
 
 # --------------------------------------------------------------------------- #
 # Background thread: stream webcam frames to the browser
